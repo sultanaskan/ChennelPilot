@@ -1,0 +1,114 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  --ink: #19232d;
+  --muted: #7d8995;
+  --line: #e8edf1;
+  --red: #e53935;
+  --soft-red: #fff0ef;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  background: #f5f7f9;
+  color: var(--ink);
+  font: 13px/1.45 "Segoe UI", Arial, sans-serif;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.app { padding: 17px; }
+.header { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  box-shadow: 0 5px 12px #e5393528;
+}
+.brand-copy strong, .brand-copy span { display: block; }
+.brand-copy strong { font-size: 14px; letter-spacing: -.2px; }
+.brand-copy span { color: var(--muted); font-size: 10px; }
+.version {
+  margin-left: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.intro { padding: 21px 2px 15px; }
+.eyebrow, .field-label { color: #687582; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.eyebrow { margin: 0 0 7px; color: var(--red); }
+h1 { margin: 0; font-size: 25px; line-height: 1.08; letter-spacing: -1px; }
+h1 span { color: var(--red); }
+.description { margin: 8px 0 0; color: #74808c; font-size: 11px; }
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px #17212b08;
+}
+.setup { padding: 14px; }
+.field-label { display: block; margin-bottom: 7px; }
+.channel-input {
+  width: 100%;
+  min-height: 66px;
+  padding: 9px 11px;
+  border: 1px solid #dce3e9;
+  border-radius: 8px;
+  outline: none;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.channel-input:focus, .number-input:focus-within { border-color: #ed7772; box-shadow: 0 0 0 3px #e5393510; }
+.hint { margin: 5px 0 0; color: #929da7; font-size: 10px; }
+.settings-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
+.setting { min-width: 0; }
+.number-input {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  border: 1px solid #dce3e9;
+  border-radius: 8px;
+}
+.number-input input { width: 55px; border: 0; outline: 0; background: transparent; text-align: right; font-weight: 700; color: var(--ink); }
+.number-input span { color: #909ba6; font-size: 10px; }
+.start-button {
+  width: 100%;
+  height: 41px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #ef4943, #d9232e);
+  box-shadow: 0 5px 12px #e5393528;
+  color: white;
+  font-weight: 700;
+}
+.start-button span { margin-right: 5px; font-size: 11px; }
+.control-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+.control-row button { height: 31px; border: 0; border-radius: 8px; font-size: 10px; font-weight: 700; }
+.secondary { background: #f0f3f5; color: #4d5965; }
+.stop { background: var(--soft-red); color: #c72b2b; }
+
+.monitor { margin-top: 11px; padding: 13px 14px; }
+.monitor-heading { display: flex; align-items: center; justify-content: space-between; color: #697582; font-size: 9px; font-weight: 800; letter-spacing: .8px; }
+.status { color: #78838e; font-size: 10px; font-weight: 500; letter-spacing: 0; }
+.status i { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #aeb6bf; }
+.status.running i { background: #20a66a; }
+.status.paused i { background: #e0a12c; }
+.message { min-height: 30px; margin: 8px 0 9px; color: #74808c; font-size: 11px; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 9px; border-top: 1px solid #edf0f2; }
+.metrics div { display: flex; flex-direction: column; gap: 1px; }
+.metrics strong { font-size: 17px; }
+.metrics span { color: #929ba5; font-size: 8px; font-weight: 700; letter-spacing: .6px; }
+footer { padding: 11px 0 0; color: #89949e; text-align: center; font-size: 9px; }
+footer span { margin: 0 4px; color: #d0d6dc; }
+button:disabled { cursor: wait; opacity: .55; }

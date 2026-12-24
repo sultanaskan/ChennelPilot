@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "ChannelPilot \u2014 YouTube Auto Player",
+  "version": "2.3.0",
+  "description": "Finds and directly plays videos from a selected YouTube channel.",
+  "icons": {
+    "16": "assets/channelpilot-16.png",
+    "32": "assets/channelpilot-32.png",
+    "48": "assets/channelpilot-48.png",
+    "128": "assets/channelpilot-128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "ChannelPilot",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/channelpilot-16.png",
+      "32": "assets/channelpilot-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
